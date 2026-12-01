@@ -6,21 +6,15 @@
   <script>
     (function () {
       var ua = navigator.userAgent.toLowerCase();
-      var inviteHostPath = "www.tiktok.com/d/2/ZS95duEDLwD9a-aOHxl/";
-      var inviteUrl = "https://" + inviteHostPath;
+      var marketUrl = "market://details?id=com.zhiliaoapp.musically";
       var playStoreUrl = "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically";
-      var intentUrl =
-        "intent://" +
-        inviteHostPath +
-        "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
-        encodeURIComponent(playStoreUrl) +
-        ";end";
+      var inviteUrl = "https://www.tiktok.com/d/2/ZS95duEDLwD9a-aOHxl/";
 
       if (ua.indexOf("android") > -1) {
-        location.href = intentUrl;
+        location.href = marketUrl;
         setTimeout(function () {
           location.replace(playStoreUrl);
-        }, 600);
+        }, 500);
       } else {
         location.replace(inviteUrl);
       }
@@ -28,9 +22,7 @@
   </script>
 </head>
 <body>
-  <p>이동 중입니다...</p>
-  <a href="https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically">스토어 바로가기</a>
-  <br>
-  <a href="https://www.tiktok.com/d/2/ZS95duEDLwD9a-aOHxl/">초대 페이지 열기</a>
+  <p>스토어로 이동 중입니다...</p>
+  <a href="market://details?id=com.zhiliaoapp.musically">플레이스토어 앱으로 열기</a>
 </body>
 </html>
